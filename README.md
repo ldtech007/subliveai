@@ -11,13 +11,12 @@
 - [ ] App 图标与真机截图（替换首页示意字幕卡）
 - [ ] 扩到 9 语言（en/ja/ko/es/de/fr/pt-BR/zh-TW/zh-CN，与其他站一致）
 
-## 部署（照其他站的路子）
-1. GitHub 新建仓库（如 ldtech007/subliveai），推 main。
-2. Cloudflare Pages 新建项目连该仓库（build: `npm run build`，输出 `dist`），
-   并把新仓库补进 Cloudflare Pages GitHub App 的仓库清单，否则推送不部署。
-3. DNSPod 加 CNAME：`subliveai` → `<项目>.pages.dev`（TTL 600）。
-4. 线上验：首页/中文页 200、sitemap、robots、llms.txt、下载按钮指向商店。
-5. 离线版站与主站各加一条互链到本站。
+## 部署（2026-12-31 已完成）
+- GitHub 仓 ldtech007/subliveai（推 main 自动部署，推送脚本 scripts/push-to-main.py）
+- Cloudflare Pages 项目 subliveai（npm run build / dist），subliveai.pages.dev
+- DNSPod CNAME subliveai → subliveai.pages.dev（TTL 600），自定义域名 Active + SSL
+- 线上已验 https://subliveai.ldtiger.com 与 /zh-cn/
+- 待办：离线版站与主站各加一条互链到本站；扩 9 语言；补图标/截图/og 图
 
 ## 口径红线
 - 云端版音频上传给 Soniox，绝不借离线版「不上传」卖点；对比表已写明。
