@@ -1,0 +1,9 @@
+# SubLive AI / 随译 AI
+
+> Cloud-based live bilingual subtitles and translation for iPhone: system audio or microphone, floating Picture-in-Picture subtitles, plus audio/video file transcription with SRT/TXT export. 60+ languages with auto-detection. Requires iOS 18.0+ (also iPad, Mac with Apple silicon, Vision). App Store (China): https://apps.apple.com/cn/app/%E9%9A%8F%E8%AF%91-ai/id6847000514 A separate app from on-device SubLive (https://sublive.ldtiger.com), which runs offline in on-device mode.
+
+- Cloud processing: audio the user selects is transmitted to Soniox for speech recognition and translation, with explicit consent before the first cloud session.
+- Real-time audio streams are not permanently retained; uploaded files are deleted after the task completes, fails, or expires.
+- Plus/Pro subscriptions include monthly cloud time; non-expiring top-up packs add time. Deduction order: trial, subscription, top-up. One active real-time session per account.
+- Privacy: https://www.ldtiger.com/subliveai_privacy-policy.html
+- Terms: https://www.ldtiger.com/subliveai_terms-of-service.html
