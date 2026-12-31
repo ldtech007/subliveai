@@ -50,10 +50,31 @@ summary{font-weight:700;cursor:pointer}details p{color:var(--muted)}
 footer{border-top:1px solid #262e4d;margin-top:64px;padding-top:24px;color:var(--muted);font-size:14px}
 footer a{color:var(--muted);margin-right:18px}
 </style>
+<script is:inline>
+(function(){try{
+  if(location.pathname!=='/'&&location.pathname!=='')return;
+  var saved=localStorage.getItem('subliveai-lang');
+  var lang=null;
+  if(saved&&['en','ja','ko','es','de','fr','pt-br','zh-tw','zh-cn'].indexOf(saved)>-1){lang=saved;}
+  else{
+    var nav=(navigator.language||(navigator.languages&&navigator.languages[0])||'').toLowerCase();
+    lang='en';
+    if(nav.indexOf('hant')!==-1)lang='zh-tw';
+    else if(nav.indexOf('hans')!==-1)lang='zh-cn';
+    else if(nav==='zh-tw'||nav==='zh-hk'||nav==='zh-mo')lang='zh-tw';
+    else if(nav==='zh-cn'||nav==='zh-sg'||nav==='zh')lang='zh-cn';
+    else if(nav==='pt-br')lang='pt-br';
+    else{var p=nav.split('-')[0];
+      if(p==='ja')lang='ja';else if(p==='ko')lang='ko';else if(p==='es')lang='es';
+      else if(p==='de')lang='de';else if(p==='fr')lang='fr';else if(p==='pt')lang='pt-br';}
+  }
+  if(lang&&lang!=='en')location.replace('/'+lang+'/');
+}catch(e){}})();
+</script>
 </head>
 <body><main>
 <nav><div class="logo">SubLive <span>AI</span>{(lang === 'zh-cn' || lang === 'zh-tw') && ` · ${t.appName}`}</div>
-<div class="langs">{LANGS.map((l) => <a href={l.path ? `/${l.path}/` : '/'} class={l.code === lang ? 'cur' : ''}>{l.label}</a>)}</div></nav>
+<div class="langs">{LANGS.map((l) => <a href={l.path ? `/${l.path}/` : '/'} class={l.code === lang ? 'cur' : ''} onclick={`localStorage.setItem('subliveai-lang','${l.code}')`}>{l.label}</a>)}</div></nav>
 <section class="hero">
 <div class="kicker">{t.kicker}</div><h1>{t.h1}</h1><p class="sub">{t.sub}</p>
 {APP_STORE_URL ? <a class="cta" href={APP_STORE_URL}>{t.cta}</a> : <span class="cta disabled">{t.soon}</span>}
