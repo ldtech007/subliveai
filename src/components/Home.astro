@@ -1,0 +1,137 @@
+---
+import { APP_STORE_URL, OFFLINE_SITE, PRIVACY_URL, TERMS_URL } from '../config.ts';
+const { lang } = Astro.props;
+const zh = lang === 'zh-cn';
+const t = zh ? {
+  title: '随译 AI — 云端实时双语字幕与翻译 | SubLive AI',
+  desc: '随译 AI（SubLive AI）用云端语音识别给视频、直播和对话加上实时双语悬浮字幕，也能转写音视频文件。与端侧离线版随译 SubLive 是两个 App。',
+  kicker: '云端版 · 实时字幕', h1: '听不懂的那段，\n让云端帮你翻。',
+  sub: '随译 AI 把你选中的音频送到云端识别翻译，双语字幕悬浮在视频上方。直播、网课、会议、身边对话，还有音视频文件转写，都能用。',
+  cta: '在 App Store 下载', soon: 'App Store 链接即将补上',
+  note: 'iOS 18.0+ · 60+ 语种自动识别 · 云端处理需要联网，首次使用前会先征求你的同意。',
+  fTitle: '它能做什么',
+  feats: [
+    ['实时双语字幕', '系统音频或麦克风，识别和翻译在云端完成，字幕以画中画悬浮窗显示，不用离开正在看的 App。'],
+    ['音视频转写导出', '从相册、文件 App 或历史录音导入，生成带时间轴的双语文稿，一键导出 SRT 字幕或 TXT。云端临时文件在任务完成、失败或过期后自动删除。'],
+    ['时长按需用', 'Plus / Pro 订阅含每月云端时长，另有永久有效的时长加油包。扣减顺序：试用 → 订阅 → 加油包。'],
+    ['60+ 语种，样式随心调', '支持 60+ 种主流语言与智能自动识别；双语对照 / 仅译文 / 仅原文、字号与高对比配色都能调。麦克风同传会自动保存录音，方便会后回听。'],
+  ],
+  cmpTitle: '随译 AI 和随译 SubLive，怎么选？',
+  cmpRows: [
+    ['处理方式', '云端识别翻译，需要联网', '端侧离线（首次下载资源后）'],
+    ['音频去向', '你选中的音频发给云端服务商 Soniox', '端侧模式下不上传'],
+    ['适合', '想要云端识别、文件转写导出的人', '更看重离线和隐私的人'],
+    ['系统要求', 'iOS 18.0+（iPhone / iPad / Mac / Vision）', 'iOS 26.4+'],
+    ['计费', '订阅含月度时长 + 加油包', '订阅制，含每日免费额度'],
+  ],
+  cmpHead: ['', '随译 AI（本页）', '随译 SubLive（离线版）'],
+  offlineCta: '看离线版随译 SubLive →',
+  faqTitle: '常见问题',
+  faqs: [
+    ['音频会上传吗？', '会。这是云端版：你主动开启实时字幕或上传文件时，相关音频会传输至 Soniox 做识别与翻译，处理地点可能在你所在国家或地区以外。首次云端会话前，应用会单独征求同意，你也可在设置中撤回。介意上传的话，选离线版随译 SubLive。'],
+    ['实时音频会被保存吗？', '不会在服务器端永久保存实时音频流。上传转写的文件在任务完成、失败或过期后自动删除。字幕与翻译历史保存在你的设备本地，可随时清空。'],
+    ['能同时开几个会话？', '同一账户同一时间只支持一个活跃的实时会话。'],
+    ['删号会取消订阅吗？', '不会。删号不自动取消 Apple 订阅，订阅要在 Apple ID 的「订阅」设置里管理；删号后时长余额作废。'],
+  ],
+  foot: '随译 AI 与随译 SubLive 是 LDTech 的两个独立 App。',
+} : {
+  title: 'SubLive AI — Cloud live bilingual subtitles & translation',
+  desc: 'SubLive AI adds real-time bilingual floating subtitles to videos, streams and conversations using cloud speech recognition, and transcribes audio/video files. A separate app from on-device SubLive.',
+  kicker: 'Cloud edition · Live subtitles', h1: 'The part you can’t follow,\ntranslated in the cloud.',
+  sub: 'SubLive AI sends the audio you choose to the cloud for recognition and translation, then floats bilingual subtitles over your video. Streams, classes, meetings, nearby conversation — plus audio/video file transcription.',
+  cta: 'Download on the App Store', soon: 'App Store link coming soon',
+  note: 'iOS 18.0+ · 60+ languages with auto-detection · Cloud processing needs internet; the app asks for consent before the first cloud session.',
+  fTitle: 'What it does',
+  feats: [
+    ['Live bilingual subtitles', 'System audio or microphone, recognized and translated in the cloud, shown in a floating Picture-in-Picture window over the app you are already using.'],
+    ['Transcribe & export files', 'Import from Photos, the Files app, or past recordings; get a timestamped bilingual transcript and export SRT subtitles or TXT in one tap. Temporary cloud files are deleted automatically when the task completes, fails, or expires.'],
+    ['Time that fits your use', 'Plus / Pro subscriptions include a monthly cloud-time allowance, with non-expiring top-up packs on top. Minutes are deducted trial → subscription → top-up.'],
+    ['60+ languages, your style', '60+ major languages with smart auto-detection; bilingual, translation-only, or original-only subtitles with adjustable size and high-contrast colors. Microphone sessions auto-save recordings for later review.'],
+  ],
+  cmpTitle: 'SubLive AI or SubLive — which one?',
+  cmpRows: [
+    ['Processing', 'Cloud recognition & translation, online', 'On-device, offline after first download'],
+    ['Your audio', 'Audio you select goes to Soniox, our cloud provider', 'In on-device mode, nothing is uploaded'],
+    ['Best for', 'Cloud recognition and file transcription/export', 'Offline use and maximum privacy'],
+    ['Requires', 'iOS 18.0+ (iPhone / iPad / Mac / Vision)', 'iOS 26.4+'],
+    ['Billing', 'Subscription with monthly time + top-up packs', 'Subscription with a daily free quota'],
+  ],
+  cmpHead: ['', 'SubLive AI (this page)', 'SubLive (on-device)'],
+  offlineCta: 'See on-device SubLive →',
+  faqTitle: 'FAQ',
+  faqs: [
+    ['Is my audio uploaded?', 'Yes — this is the cloud edition. When you start live subtitles or upload a file, that audio is transmitted to Soniox for recognition and translation, possibly outside your country or region. The app asks for explicit consent before your first cloud session, and you can withdraw it in settings. If uploading is a deal-breaker, choose on-device SubLive instead.'],
+    ['Is live audio stored?', 'Real-time audio streams are not permanently retained on our servers. Uploaded files are deleted automatically after the task completes, fails, or expires. Subtitle history stays on your device and can be cleared anytime.'],
+    ['How many sessions at once?', 'One active real-time session per account at a time.'],
+    ['Does deleting my account cancel my subscription?', 'No. Deleting your account does not cancel Apple subscriptions — manage those in your Apple ID subscription settings. Remaining time balance is forfeited on deletion.'],
+  ],
+  foot: 'SubLive AI and SubLive are two separate apps by LDTech.',
+};
+const canonical = zh ? 'https://subliveai.ldtiger.com/zh-cn/' : 'https://subliveai.ldtiger.com/';
+const jsonLd = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: zh ? '随译 AI' : 'SubLive AI', applicationCategory: 'UtilitiesApplication', operatingSystem: 'iOS 18.0+', url: canonical, description: t.desc, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } };
+---
+<!doctype html>
+<html lang={zh ? 'zh-CN' : 'en'}>
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{t.title}</title><meta name="description" content={t.desc} />
+<link rel="canonical" href={canonical} />
+<link rel="alternate" hreflang="en" href="https://subliveai.ldtiger.com/" />
+<link rel="alternate" hreflang="zh-CN" href="https://subliveai.ldtiger.com/zh-cn/" />
+<meta property="og:title" content={t.title} /><meta property="og:description" content={t.desc} />
+<meta property="og:type" content="website" /><meta property="og:url" content={canonical} />
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+<style>
+:root{--bg:#0b0e1a;--card:#151a2e;--text:#eef1ff;--muted:#a7b0cc;--accent:#7c8cff;--accent2:#b07cff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif}
+main{max-width:960px;margin:0 auto;padding:0 20px 64px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-weight:800;font-size:20px}.logo span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{color:var(--muted);text-decoration:none}
+.hero{padding:56px 0 40px;text-align:center}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.08em;font-size:14px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.15;white-space:pre-line;margin:16px 0}
+.sub{color:var(--muted);max-width:640px;margin:0 auto 28px}
+.cta{display:inline-block;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-weight:700;padding:14px 28px;border-radius:999px;text-decoration:none}
+.cta.disabled{opacity:.55;pointer-events:none}
+.note{color:var(--muted);font-size:14px;margin-top:14px}
+.pip{max-width:520px;margin:40px auto 0;background:var(--card);border:1px solid #262e4d;border-radius:18px;padding:22px;text-align:left;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.pip .src{color:var(--muted)}.pip .dst{font-size:21px;font-weight:700;margin-top:6px}
+h2{font-size:28px;margin:56px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid #262e4d;border-radius:16px;padding:20px}
+.card h3{margin:0 0 8px}.card p{margin:0;color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid #262e4d;vertical-align:top}
+th{color:var(--accent)}td:first-child{color:var(--muted);white-space:nowrap}
+.offline{display:inline-block;margin-top:18px;color:var(--accent);font-weight:700;text-decoration:none}
+details{background:var(--card);border:1px solid #262e4d;border-radius:14px;padding:16px 20px;margin-bottom:12px}
+summary{font-weight:700;cursor:pointer}details p{color:var(--muted)}
+footer{border-top:1px solid #262e4d;margin-top:64px;padding-top:24px;color:var(--muted);font-size:14px}
+footer a{color:var(--muted);margin-right:18px}
+</style>
+</head>
+<body><main>
+<nav><div class="logo">SubLive <span>AI</span>{zh && ' · 随译 AI'}</div>
+<a href={zh ? '/' : '/zh-cn/'}>{zh ? 'English' : '简体中文'}</a></nav>
+<section class="hero">
+<div class="kicker">{t.kicker}</div><h1>{t.h1}</h1><p class="sub">{t.sub}</p>
+{APP_STORE_URL ? <a class="cta" href={APP_STORE_URL}>{t.cta}</a> : <span class="cta disabled">{t.soon}</span>}
+<p class="note">{t.note}</p>
+<div class="pip"><div class="src">…and that is why the second half matters more than the first.</div>
+<div class="dst">……所以后半段比前半段更重要。</div></div>
+</section>
+<h2>{t.fTitle}</h2>
+<div class="grid">{t.feats.map(([h, p]) => <div class="card"><h3>{h}</h3><p>{p}</p></div>)}</div>
+<h2>{t.cmpTitle}</h2>
+<table><thead><tr>{t.cmpHead.map((h) => <th>{h}</th>)}</tr></thead>
+<tbody>{t.cmpRows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody></table>
+<a class="offline" href={OFFLINE_SITE}>{t.offlineCta}</a>
+<h2>{t.faqTitle}</h2>
+{t.faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+<footer><p>{t.foot}</p>
+<a href={PRIVACY_URL}>{zh ? '隐私政策' : 'Privacy Policy'}</a>
+<a href={TERMS_URL}>{zh ? '使用条款' : 'Terms of Service'}</a>
+<a href={OFFLINE_SITE}>SubLive</a>
+<p>© 2026 LDTech</p></footer>
+</main></body></html>
